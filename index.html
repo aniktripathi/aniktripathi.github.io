@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anik Tripathi — Data Analyst & ML Engineer</title>
+<meta name="description" content="Portfolio of Anik Tripathi — Data Analyst, ML Engineer, Python & SQL specialist."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0F;--surface:#111118;--card:#16161F;--border:#252535;
+  --accent:#5B8DEF;--accent2:#A78BFA;--text:#F0F0FF;--muted:#7070A0;--soft:#3A3A5C;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index:9999}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem 5rem}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0;border-bottom:1px solid var(--border);margin-bottom:3.5rem;position:sticky;top:0;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);z-index:100;margin-left:-1.5rem;margin-right:-1.5rem;padding-left:1.5rem;padding-right:1.5rem}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.04em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.06em;transition:color .18s}
+.nav-links a:hover{color:var(--accent)}
+.nav-tag{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);border:1px solid var(--border);padding:.3rem .75rem;border-radius:2rem}
+
+/* HERO */
+.hero{padding:3.5rem 0 4rem;position:relative}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--accent)}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.4rem,5.5vw,3.6rem);line-height:1.05;margin-bottom:.7rem;letter-spacing:-.02em}
+.hero-name em{font-style:normal;color:var(--accent2)}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:500px;line-height:1.75;margin-bottom:2.2rem;font-weight:300}
+.hero-links{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-link{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;padding:.55rem 1.1rem;border-radius:.45rem;font-family:'DM Mono',monospace;transition:all .18s;letter-spacing:.02em}
+.hl-primary{background:var(--accent);color:#fff}
+.hl-primary:hover{background:#4a7de8;transform:translateY(-1px)}
+.hl-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.hl-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.dot-grid{position:absolute;right:0;top:0;width:260px;height:260px;
+  background-image:radial-gradient(circle,var(--soft) 1px,transparent 1px);
+  background-size:20px 20px;opacity:.35;pointer-events:none;
+  mask-image:radial-gradient(ellipse at top right,black 30%,transparent 70%)}
+
+/* STAT STRIP */
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:.75rem;overflow:hidden;margin-bottom:4rem}
+.stat{flex:1;min-width:120px;background:var(--card);padding:1.2rem 1.5rem;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;color:var(--accent);line-height:1}
+.stat-label{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);margin-top:.4rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* SECTION LABEL */
+.sec-label{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* SKILLS */
+.skills-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:4rem}
+.skill-tag{font-family:'DM Mono',monospace;font-size:.7rem;padding:.38rem .85rem;border-radius:.35rem;color:var(--muted);border:1px solid var(--border);transition:all .18s;cursor:default}
+.skill-tag:hover{border-color:var(--accent2);color:var(--accent2)}
+.skill-tag.core{border-color:var(--accent);color:var(--accent);background:rgba(91,141,239,.08)}
+.skill-tag.ml{border-color:var(--accent2);color:var(--accent2);background:rgba(167,139,250,.08)}
+
+/* PROJECTS */
+.projects{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:4rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:1.6rem;transition:all .22s;display:block;color:inherit;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(91,141,239,.06),transparent);opacity:0;transition:opacity .22s}
+.project-card.clickable:hover{border-color:rgba(91,141,239,.45);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.project-card.clickable:hover::before{opacity:1}
+.pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.pc-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.pc-badge{font-family:'DM Mono',monospace;font-size:.62rem;padding:.28rem .65rem;border-radius:2rem;background:rgba(91,141,239,.15);color:var(--accent);border:1px solid rgba(91,141,239,.25)}
+.pc-badge.live{background:rgba(74,222,128,.1);color:#4ade80;border-color:rgba(74,222,128,.25)}
+.pc-badge.live::before{content:'● ';font-size:.55rem}
+.pc-badge.wip{background:rgba(251,191,36,.1);color:#fbbf24;border-color:rgba(251,191,36,.25)}
+.pc-badge.wip::before{content:'◐ ';font-size:.6rem}
+.pc-arrow{color:var(--muted);transition:all .2s;flex-shrink:0;font-size:1.15rem;line-height:1}
+.project-card.clickable:hover .pc-arrow{color:var(--accent);transform:translate(3px,-3px)}
+.pc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.08rem;margin-bottom:.45rem;line-height:1.3}
+.pc-desc{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem;font-weight:300}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.pc-tag{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.22rem .6rem;border-radius:.25rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:4rem}
+@media(max-width:560px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:1.4rem}
+.about-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.75rem;color:var(--accent2)}
+.about-card p{font-size:.83rem;color:var(--muted);line-height:1.7;font-weight:300}
+.about-card ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.about-card ul li{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.about-card ul li::before{content:'→';color:var(--accent);font-family:'DM Mono',monospace;font-size:.7rem;flex-shrink:0}
+
+/* CERTS */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem;margin-bottom:4rem}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:.55rem;padding:1.1rem}
+.cert-org{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--accent);margin-bottom:.35rem;letter-spacing:.06em}
+.cert-name{font-size:.82rem;font-weight:500;line-height:1.45;color:var(--text)}
+
+/* CONTACT */
+.contact-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:4rem}
+.contact-item{display:flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.74rem;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:.65rem 1.1rem;border-radius:.45rem;transition:all .18s}
+.contact-item:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.contact-item i{font-size:15px}
+
+/* FOOTER */
+footer{text-align:center;padding-top:2rem;border-top:1px solid var(--border);font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);line-height:2}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:fadeUp .6s ease both}
+.stats{animation:fadeUp .6s .15s ease both}
+
+/* MOBILE */
+@media(max-width:600px){
+  .dot-grid{width:140px;height:140px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="nav-logo">AT<span>.</span></div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-tag">Data Analyst · 2025</div>
+</nav>
+
+<section class="hero">
+  <div class="dot-grid"></div>
+  <div class="hero-eyebrow">Portfolio — Anik Tripathi</div>
+  <h1 class="hero-name">Data Analyst<br><em>&amp; ML Engineer</em></h1>
+  <p class="hero-sub">Transforming raw data into actionable insights. Building end-to-end ML pipelines, interactive dashboards, and AI-powered applications. B.Tech CSE (Data Science) · K.R. Mangalam University.</p>
+  <div class="hero-links">
+    <a class="hero-link hl-primary" href="https://github.com/aniktripathi" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+    <a class="hero-link hl-ghost" href="https://www.linkedin.com/in/anik-tripathi-614891299/" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+    <a class="hero-link hl-ghost" href="mailto:aniktripathi27@gmail.com"><i class="ti ti-mail"></i> Email Me</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Projects Built</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">Certifications</div></div>
+  <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Technologies</div></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Live Deployments</div></div>
+</div>
+
+<div id="projects"></div>
+<div class="sec-label">Featured Projects</div>
+<div class="projects">
+
+  <a class="project-card clickable" href="https://deeplearntoolbox.streamlit.app/" target="_blank">
+    <div class="pc-top">
+      <div class="pc-meta">
+        <span class="pc-badge live">Live App</span>
+        <span class="pc-badge">Streamlit</span>
+        <span class="pc-badge">Deep Learning</span>
+      </div>
+      <div class="pc-arrow">↗</div>
+    </div>
+    <div class="pc-title">Neural Network Toolbox</div>
+    <div class="pc-desc">A comprehensive deep learning toolbox featuring fully functional ANN, CNN, and RNN architectures with interactive demos, benchmark tests, performance evaluation metrics, and theoretical documentation. Designed to bridge the gap between theory and practical implementation for learners and practitioners.</div>
+    <div class="pc-tags">
+      <span class="pc-tag">Python</span>
+      <span class="pc-tag">Streamlit</span>
+      <span class="pc-tag">NumPy</span>
+      <span class="pc-tag">Scikit-learn</span>
+      <span class="pc-tag">ANN</span>
+      <span class="pc-tag">CNN</span>
+      <span class="pc-tag">RNN</span>
+    </div>
+  </a>
+
+  <a class="project-card clickable" href="https://lovable-vm-academy.vercel.app/" target="_blank">
+    <div class="pc-top">
+      <div class="pc-meta">
+        <span class="pc-badge live">Live App</span>
+        <span class="pc-badge">Systems</span>
+        <span class="pc-badge">Interactive Viz</span>
+      </div>
+      <div class="pc-arrow">↗</div>
+    </div>
+    <div class="pc-title">Custom 16-bit Virtual Machine &amp; Process Visualizer</div>
+    <div class="pc-desc">Browser-based simulator of a 16-bit CPU executing the Fetch → Decode → Execute cycle with real-time register and memory state visualization. Includes an OS process scheduling visualizer with step-through execution of FCFS, Round Robin, and Priority scheduling algorithms.</div>
+    <div class="pc-tags">
+      <span class="pc-tag">Python</span>
+      <span class="pc-tag">JavaScript</span>
+      <span class="pc-tag">HTML</span>
+      <span class="pc-tag">CLI + Web UI</span>
+      <span class="pc-tag">Algorithms</span>
+      <span class="pc-tag">OS Scheduling</span>
+    </div>
+  </a>
+
+  <a class="project-card clickable" href="https://github.com/aniktripathi/neural_network_toolbox" target="_blank">
+    <div class="pc-top">
+      <div class="pc-meta">
+        <span class="pc-badge">GitHub</span>
+        <span class="pc-badge wip">In Progress</span>
+      </div>
+      <div class="pc-arrow">↗</div>
+    </div>
+    <div class="pc-title">Neural Network Toolbox — Source Code</div>
+    <div class="pc-desc">Open-source repository with complete from-scratch implementations of neural network architectures, mini-projects, and detailed documentation. A structured learning resource for going deep on how neural networks actually work under the hood.</div>
+    <div class="pc-tags">
+      <span class="pc-tag">Python</span>
+      <span class="pc-tag">NumPy</span>
+      <span class="pc-tag">Scikit-learn</span>
+      <span class="pc-tag">Open Source</span>
+      <span class="pc-tag">Documentation</span>
+    </div>
+  </a>
+
+  <div class="project-card">
+    <div class="pc-top">
+      <div class="pc-meta">
+        <span class="pc-badge live">Deployed</span>
+        <span class="pc-badge">ML · Healthcare</span>
+      </div>
+    </div>
+    <div class="pc-title">DignoScan — AI/ML Health Prediction Platform</div>
+    <div class="pc-desc">End-to-end ML pipeline for predicting diabetes and heart disease risk from clinical markers (HbA1c, HDL Cholesterol, blood biomarkers). Built binary classification models with feature engineering and hyperparameter tuning. Deployed via Flask API with a user-facing web interface enabling non-technical users to upload reports and receive instant risk assessments.</div>
+    <div class="pc-tags">
+      <span class="pc-tag">Python</span>
+      <span class="pc-tag">Scikit-learn</span>
+      <span class="pc-tag">Flask</span>
+      <span class="pc-tag">Classification</span>
+      <span class="pc-tag">ROC-AUC</span>
+      <span class="pc-tag">Feature Engineering</span>
+      <span class="pc-tag">Imbalanced Data</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="pc-top">
+      <div class="pc-meta">
+        <span class="pc-badge">Full Stack · Analytics</span>
+      </div>
+    </div>
+    <div class="pc-title">Grocery Inventory &amp; Stock Management System</div>
+    <div class="pc-desc">Full-stack web application with real-time KPI dashboards for stock-level monitoring. Implements automated expiry alerts using business rule logic, a predictive replenishment module using time-series forecasting, and a MySQL ETL backend ensuring clean, structured data for analytics and reporting.</div>
+    <div class="pc-tags">
+      <span class="pc-tag">Python</span>
+      <span class="pc-tag">Flask</span>
+      <span class="pc-tag">MySQL</span>
+      <span class="pc-tag">JavaScript</span>
+      <span class="pc-tag">HTML</span>
+      <span class="pc-tag">ETL Pipeline</span>
+      <span class="pc-tag">Forecasting</span>
+    </div>
+  </div>
+
+</div>
+
+<div id="skills"></div>
+<div class="sec-label">Technical Skills</div>
+<div class="skills-grid">
+  <span class="skill-tag core">Python</span>
+  <span class="skill-tag core">SQL</span>
+  <span class="skill-tag core">Power BI</span>
+  <span class="skill-tag core">Tableau</span>
+  <span class="skill-tag core">Excel</span>
+  <span class="skill-tag core">MySQL</span>
+  <span class="skill-tag ml">Machine Learning</span>
+  <span class="skill-tag ml">Scikit-learn</span>
+  <span class="skill-tag ml">Feature Engineering</span>
+  <span class="skill-tag ml">Deep Learning</span>
+  <span class="skill-tag ml">Neural Networks</span>
+  <span class="skill-tag ml">EDA</span>
+  <span class="skill-tag ml">Statistical Modeling</span>
+  <span class="skill-tag">Pandas</span>
+  <span class="skill-tag">NumPy</span>
+  <span class="skill-tag">Matplotlib</span>
+  <span class="skill-tag">Seaborn</span>
+  <span class="skill-tag">Flask</span>
+  <span class="skill-tag">Streamlit</span>
+  <span class="skill-tag">ETL Pipelines</span>
+  <span class="skill-tag">Data Wrangling</span>
+  <span class="skill-tag">A/B Testing</span>
+  <span class="skill-tag">R</span>
+  <span class="skill-tag">JavaScript</span>
+  <span class="skill-tag">HTML</span>
+  <span class="skill-tag">Git · GitHub</span>
+  <span class="skill-tag">Jupyter</span>
+  <span class="skill-tag">Google Colab</span>
+</div>
+
+<div class="sec-label">About</div>
+<div class="about-grid">
+  <div class="about-card">
+    <h3>Background</h3>
+    <p>B.Tech student in Computer Science &amp; Engineering (Data Science) at K.R. Mangalam University, Gurugram. CGPA: 7.8/10. Passionate about turning messy data into clear decisions.</p>
+  </div>
+  <div class="about-card">
+    <h3>Currently Learning</h3>
+    <ul>
+      <li>Deep learning architectures (ANN, CNN, RNN)</li>
+      <li>Cloud analytics (Azure, GCP)</li>
+      <li>Advanced SQL &amp; database optimization</li>
+      <li>MLOps &amp; model deployment pipelines</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sec-label">Certifications</div>
+<div class="certs">
+  <div class="cert-card">
+    <div class="cert-org">IBM · Coursera</div>
+    <div class="cert-name">Python for Data Science</div>
+  </div>
+  <div class="cert-card">
+    <div class="cert-org">IBM · Coursera</div>
+    <div class="cert-name">Data Visualization &amp; Machine Learning</div>
+  </div>
+  <div class="cert-card">
+    <div class="cert-org">Coursera</div>
+    <div class="cert-name">R for Data Science</div>
+  </div>
+  <div class="cert-card">
+    <div class="cert-org">KEIC Foundation · Silicon Labs</div>
+    <div class="cert-name">Internet of Things (IoT)</div>
+  </div>
+</div>
+
+<div id="contact"></div>
+<div class="sec-label">Get In Touch</div>
+<div class="contact-row">
+  <a class="contact-item" href="mailto:aniktripathi27@gmail.com"><i class="ti ti-mail"></i>aniktripathi27@gmail.com</a>
+  <a class="contact-item" href="tel:+917015412338"><i class="ti ti-phone"></i>+91 7015412338</a>
+  <a class="contact-item" href="https://github.com/aniktripathi" target="_blank"><i class="ti ti-brand-github"></i>github.com/aniktripathi</a>
+  <a class="contact-item" href="https://www.linkedin.com/in/anik-tripathi-614891299/" target="_blank"><i class="ti ti-brand-linkedin"></i>LinkedIn Profile</a>
+</div>
+
+<footer>
+  Anik Tripathi · Data Analyst &amp; ML Engineer · Gurugram, India<br/>
+  Built with HTML · Hosted on GitHub Pages
+</footer>
+
+</div>
+</body>
+</html>
